@@ -84,6 +84,10 @@ export const deployTerraform = task({
       { target: "root" }
     );
 
+    if (process.env.ALLOW_TERRAFORM_APPLY !== "true") {
+      throw new Error("Apply is disabled. Set ALLOW_TERRAFORM_APPLY=true in a sandbox.");
+    }
+
     try {
       const applyResult = await execFileAsync(
         "terraform",

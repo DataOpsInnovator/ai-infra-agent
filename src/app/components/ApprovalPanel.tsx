@@ -51,7 +51,7 @@ export function ApprovalPanel({
     try {
       await fetch("/api/approve", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-approval-token": window.prompt("Approval token") ?? "" },
         body: JSON.stringify({
           tokenId,
           approved,

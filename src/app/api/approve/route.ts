@@ -6,6 +6,11 @@ configure({
 });
 
 export async function POST(req: NextRequest) {
+  const expected = process.env.APPROVAL_TOKEN;
+  if (!expected || req.headers.get("x-approval-token") !== expected) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
     const { tokenId, approved, message } = await req.json();
 
